@@ -1,0 +1,51 @@
+
+
+
+<div class="dashboard-toolbar">
+    <mat-toolbar color="primary">
+        <mat-toolbar-row>
+            <div class="coursore" (click)="menu()">
+                <mat-icon>menu</mat-icon>
+            </div>
+            <span class="heading">Dashboard </span>
+        </mat-toolbar-row>
+   
+    </mat-toolbar>
+    <!-- Side Navigation Menu -->
+    <div class="side-menu" [@slideInOut]="isMenuOpen ? 'show' : 'hide'">
+        <div [routerLink]=" 'employee-list'">
+            <mat-toolbar-row class="menu-item emp-list1 coursore">
+                <mat-icon>people</mat-icon>
+                <span class="adjust">Employee List</span>
+            </mat-toolbar-row>
+        </div>
+      
+      
+      
+      
+
+        <div [routerLink]="'add-employee'">
+            <mat-toolbar-row class="menu-item emp-list2 coursore" >
+                <mat-icon>person_add</mat-icon>
+                <span  class="adjust">Add Employee</span>
+            </mat-toolbar-row>
+        </div>
+        
+        
+        
+        
+
+        <mat-toolbar-row class="menu-item emp-list3 coursore" (click)="logout()" >
+            <mat-icon>exit_to_app</mat-icon>
+            <span class="adjust">Logout</span>
+        </mat-toolbar-row>
+    </div>
+   
+
+
+
+
+</div>
+<div class="dashboard-content">
+ <router-outlet></router-outlet>   
+</div>

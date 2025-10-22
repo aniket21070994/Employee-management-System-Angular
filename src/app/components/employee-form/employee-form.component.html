@@ -1,0 +1,77 @@
+<div>
+    <form [formGroup]="employee" class="employee-form">
+        <span class="title"><h3>Employee Form</h3></span>
+        <mat-form-field >
+            <mat-label>Employee Name</mat-label>
+            <input matInput placeholder="Enter employee name" formControlName="name">
+            <mat-hint align="end">
+                Name should have minimum 3 characters
+            </mat-hint>
+            <mat-error *ngIf="employee.get('name')?.hasError('required')">
+                Name is required
+            </mat-error>
+            <mat-error *ngIf="employee.get('name')?.hasError('minlength')">
+                Name must be at least 3 characters long
+            </mat-error>
+        </mat-form-field>
+        <mat-form-field>
+            <mat-label>Employee Email</mat-label>
+            <input matInput placeholder="Enter employee email" formControlName="email">
+            <mat-error *ngIf="employee.get('email')?.hasError('required')">
+                Email is required
+            </mat-error>
+            <mat-error *ngIf="employee.get('email')?.hasError('email')"> Please enter a valid email address </mat-error>
+        </mat-form-field>
+        <mat-form-field>
+            <mat-label>Age</mat-label>
+            <input matInput placeholder="Enter Age" type="text" formControlName="age">
+            <mat-hint align="end">
+                Age should be more than 18 years
+            </mat-hint>
+            <mat-error *ngIf="employee.get('age')?.hasError('required')">
+                Age is required
+            </mat-error>
+            <mat-error *ngIf="employee.get('age')?.hasError('min')">
+                Age must be at least 18 years
+            </mat-error>
+        </mat-form-field>
+        <mat-form-field>
+            <mat-label>Department</mat-label>
+            <mat-select placeholder="Select Department" formControlName="department">
+                <mat-option value="Angular">Angular</mat-option>
+                <mat-option value="React">React</mat-option>
+                <mat-option value="Node">Node</mat-option>
+            </mat-select>
+            <mat-error *ngIf="employee.get('department')?.hasError('required')">
+                Department is required  
+            </mat-error>
+        </mat-form-field>
+            <div formArrayName="skills" *ngFor="let skill of skills.controls;let i=index">
+
+           
+            <mat-form-field  [formGroupName]="i">
+                <mat-label>
+                    Skill {{i+1}}
+                </mat-label>
+                <input matInput formControlName="skillName" placeholder="Enter skill" required>
+                <mat-button matSuffix mat-icon-button aria-label="Remove" (click)="removeSkill(i)">
+                    <mat-icon>close</mat-icon>
+                </mat-button>
+                <mat-error *ngIf="skill?.hasError('required')">
+                    Skill is required
+                </mat-error>
+                
+            </mat-form-field>
+        </div>
+        
+        <div class="form-buttons">
+            <button mat-raised-button type="button" (click)="addSkill()">Add Skill</button>
+            <button mat-raised-button color="primary" type="submit" (click)="save()">Submit</button>
+            <button type="reset" mat-raised-button color="primary">Reset</button>
+        </div>
+        
+        
+    </form>
+   
+   
+</div>

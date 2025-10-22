@@ -1,0 +1,23 @@
+form{
+      
+        border: 1px solid #ccc;
+        padding: 20px;
+        width: 500px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        height: 400px;
+        gap: 20px;
+        box-shadow: 0 0 10px rgba(79, 78, 78, 0.1);
+        border-radius: 10px;
+}
+.button-container{
+    margin-top: 20%;
+    margin-left: 35%;
+}
+.conatainer{
+    position: absolute;
+    left: 17vw;
+    top: 20%;
+    
+}
